@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程学习 · Rainy</title>
+<style>
+  :root{
+    --ink:#1b1a18; --sub:#6b6560; --line:#e6e1da; --bg:#f7f5f1; --card:#ffffff;
+    --c1:#3f6b5f; --c2:#8a5a3b; --c3:#4a5a8a; --c4:#7a4664; --c5:#5d6b3f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:56px 24px 72px;}
+  header.top{border-bottom:1px solid var(--line); padding-bottom:28px; margin-bottom:36px;}
+  .eyebrow{font-size:12px; letter-spacing:.28em; color:var(--sub); text-transform:uppercase; margin:0 0 10px;}
+  h1{
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    font-size:clamp(30px,4.4vw,44px); line-height:1.25; margin:0 0 12px; font-weight:700; letter-spacing:.02em;
+  }
+  .lede{margin:0; color:var(--sub); font-size:15px; max-width:640px;}
+  .count{font-size:13px; color:var(--sub); margin-top:14px;}
+  .count b{color:var(--ink); font-weight:600;}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 22px 20px;
+    display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c1);}
+  .card:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(27,26,24,.08); border-color:#d9d2c8;}
+  .card.c1::before{background:var(--c1);} .card.c2::before{background:var(--c2);}
+  .card.c3::before{background:var(--c3);} .card.c4::before{background:var(--c4);}
+  .card.c5::before{background:var(--c5);}
+  .kicker{font-size:11.5px; letter-spacing:.2em; color:var(--sub);}
+  .card h2{margin:0; font-size:20px; font-weight:700; letter-spacing:.01em;}
+  .card p{margin:0; font-size:14px; color:var(--sub);}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;}
+  .tag{font-size:11.5px; color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:2px 9px; background:#fbfaf8;}
+  .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:14px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:6px; font-size:13.5px; text-decoration:none;
+    padding:8px 14px; border-radius:9px; border:1px solid var(--line); color:var(--ink); background:#fcfbf9;
+    transition:background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn:hover{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .btn.ghost{background:transparent;}
+  footer{margin-top:48px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:space-between;}
+  footer a{color:var(--sub); text-decoration:none; border-bottom:1px solid #d8d2c9;}
+  footer a:hover{color:var(--ink); border-color:var(--ink);}
+  @media (max-width:520px){
+    .wrap{padding:40px 18px 56px;}
+    .card{padding:20px 18px 18px;}
+  }
+  @media print{
+    body{background:#fff;} .card:hover{transform:none; box-shadow:none;} .btn{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="eyebrow">Course Notes</p>
+    <h1>课程学习</h1>
+    <p class="lede">本科课程复习资料汇总：每门课一个独立站点，点进去就是排好版的复习页，可直接阅读或打印。资料按老师课件与作业整理。</p>
+    <p class="count">共 <b>5</b> 门课程 · <b>8</b> 个页面</p>
+  </header>
+
+  <main class="grid">
+
+    <article class="card c1">
+      <span class="kicker">专业核心 · 3 学分</span>
+      <h2>计算机组成与操作系统</h2>
+      <p>五份作业的题干、满分答案与给分点，外加第 1–5 章知识点复盘合订。口径以课件原文为准。</p>
+      <div class="tags"><span class="tag">作业集</span><span class="tag">1–5 章复盘</span><span class="tag">闭卷笔试</span></div>
+      <div class="links">
+        <a class="btn" href="https://rainyland.github.io/jizu-course/" target="_blank" rel="noopener">作业集 →</a>
+        <a class="btn ghost" href="https://rainyland.github.io/jizu-course/review.html" target="_blank" rel="noopener">复盘合订 →</a>
+      </div>
+    </article>
+
+    <article class="card c3">
+      <span class="kicker">数学基础</span>
+      <h2>概率论与数理统计</h2>
+      <p>八章核心复习提纲，顶部标签切换章节：样本与统计量、抽样分布、参数估计、假设检验等，含实战例题。</p>
+      <div class="tags"><span class="tag">八章提纲</span><span class="tag">例题</span><span class="tag">公式速查</span></div>
+      <div class="links">
+        <a class="btn" href="https://rainyland.github.io/probability-notes/" target="_blank" rel="noopener">打开复习页 →</a>
+      </div>
+    </article>
+
+    <article class="card c2">
+      <span class="kicker">专业基础</span>
+      <h2>管理统计学</h2>
+      <p>核心复习提纲，按章组织、地址栏可直接切章，适合考前按章速刷。</p>
+      <div class="tags"><span class="tag">分章导航</span><span class="tag">考点整理</span></div>
+      <div class="links">
+        <a class="btn" href="https://rainyland.github.io/management-statistics-notes/" target="_blank" rel="noopener">打开复习页 →</a>
+      </div>
+    </article>
+
+    <article class="card c4">
+      <span class="kicker">专业基础</span>
+      <h2>管理信息系统</h2>
+      <p>考点版整理，含章节导航与模拟卷，适合考前两轮：先过考点，再刷模拟。</p>
+      <div class="tags"><span class="tag">考点版</span><span class="tag">模拟卷</span></div>
+      <div class="links">
+        <a class="btn" href="https://rainyland.github.io/management-information-systems/" target="_blank" rel="noopener">打开复习页 →</a>
+      </div>
+    </article>
+
+    <article class="card c5">
+      <span class="kicker">专业核心</span>
+      <h2>数据结构</h2>
+      <p>第 08 章「图」图文复盘：存储结构、遍历、最小生成树、最短路径与关键路径的对比梳理。</p>
+      <div class="tags"><span class="tag">第 08 章 图</span><span class="tag">图文复盘</span></div>
+      <div class="links">
+        <a class="btn" href="https://rainyland.github.io/study-notes/" target="_blank" rel="noopener">打开复习页 →</a>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <span>Rainy · 课程学习资料归档</span>
+    <span><a href="https://rainyland.github.io/" target="_blank" rel="noopener">← 回到个人网站</a> &nbsp;·&nbsp; <a href="https://github.com/rainyland" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
