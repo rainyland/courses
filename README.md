@@ -12,7 +12,7 @@
 | 概率论与数理统计 | [probability-notes](https://github.com/rainyland/probability-notes) | 9 | 合并页 + 第 1–8 章分页 |
 | 管理统计学 | [management-statistics-notes](https://github.com/rainyland/management-statistics-notes) | 8 | 合并页 + 第 1–7 章分页 |
 | 管理信息系统 | [management-information-systems](https://github.com/rainyland/management-information-systems) | 11 | 速记页 + 模拟卷一 + 卷一提解 + 8 个分章考点页 |
-| 数据结构 | [study-notes](https://github.com/rainyland/study-notes) | 3 | 第 3 章 栈和队列、第 7 章 树和二叉树、第 8 章 图 |
+| 数据结构 | [study-notes](https://github.com/rainyland/study-notes) | 3 | 栈和队列、树和二叉树、图 |
 
 合计 33 个页面。
 
