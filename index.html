@@ -22,17 +22,17 @@
     font-family:"Noto Serif SC","Songti SC","SimSun",serif;
     font-size:clamp(30px,4.4vw,44px); line-height:1.25; margin:0 0 12px; font-weight:700; letter-spacing:.02em;
   }
-  .lede{margin:0; color:var(--sub); font-size:15px; max-width:640px;}
+  .lede{margin:0; color:var(--sub); font-size:15px; max-width:660px;}
   .count{font-size:13px; color:var(--sub); margin-top:14px;}
   .count b{color:var(--ink); font-weight:600;}
 
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:20px;}
   .card{
-    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 22px 20px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 22px 18px;
     display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden;
     transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--c1);}
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px;}
   .card:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(27,26,24,.08); border-color:#d9d2c8;}
   .card.c1::before{background:var(--c1);} .card.c2::before{background:var(--c2);}
   .card.c3::before{background:var(--c3);} .card.c4::before{background:var(--c4);}
@@ -40,9 +40,9 @@
   .kicker{font-size:11.5px; letter-spacing:.2em; color:var(--sub);}
   .card h2{margin:0; font-size:20px; font-weight:700; letter-spacing:.01em;}
   .card p{margin:0; font-size:14px; color:var(--sub);}
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;}
-  .tag{font-size:11.5px; color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:2px 9px; background:#fbfaf8;}
-  .links{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:14px;}
+  .meta{font-size:12.5px; color:var(--sub);}
+  .meta b{color:var(--ink); font-weight:600;}
+  .links{display:flex; flex-wrap:wrap; gap:8px; padding-top:4px;}
   .btn{
     display:inline-flex; align-items:center; gap:6px; font-size:13.5px; text-decoration:none;
     padding:8px 14px; border-radius:9px; border:1px solid var(--line); color:var(--ink); background:#fcfbf9;
@@ -50,15 +50,27 @@
   }
   .btn:hover{background:var(--ink); color:#fff; border-color:var(--ink);}
   .btn.ghost{background:transparent;}
+  details{border-top:1px dashed var(--line); padding-top:10px; margin-top:2px;}
+  summary{cursor:pointer; font-size:13px; color:var(--sub); list-style:none; display:flex; align-items:center; gap:6px;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸"; font-size:11px; transition:transform .15s ease;}
+  details[open] summary::before{transform:rotate(90deg);}
+  summary:hover{color:var(--ink);}
+  ol.toc{margin:10px 0 0; padding-left:0; list-style:none; display:grid; gap:6px;}
+  ol.toc li{font-size:13px; display:flex; gap:8px; align-items:baseline;}
+  ol.toc .no{color:var(--sub); font-size:11.5px; min-width:18px;}
+  ol.toc a{color:#4a4642; text-decoration:none; border-bottom:1px solid transparent;}
+  ol.toc a:hover{color:var(--ink); border-color:#cfc8be;}
   footer{margin-top:48px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:space-between;}
   footer a{color:var(--sub); text-decoration:none; border-bottom:1px solid #d8d2c9;}
   footer a:hover{color:var(--ink); border-color:var(--ink);}
   @media (max-width:520px){
     .wrap{padding:40px 18px 56px;}
-    .card{padding:20px 18px 18px;}
+    .card{padding:20px 18px 16px;}
   }
   @media print{
     body{background:#fff;} .card:hover{transform:none; box-shadow:none;} .btn{display:none;}
+    details{border-top:1px solid #eee;} details[open] summary::before{content:"";}
   }
 </style>
 </head>
@@ -68,67 +80,130 @@
   <header class="top">
     <p class="eyebrow">Course Notes</p>
     <h1>课程学习</h1>
-    <p class="lede">本科课程复习资料汇总：每门课一个独立站点，点进去就是排好版的复习页，可直接阅读或打印。资料按老师课件与作业整理。</p>
-    <p class="count">共 <b>5</b> 门课程 · <b>8</b> 个页面</p>
+    <p class="lede">本科课程复习资料汇总。每门课一个独立站点，卡片里点开「章节目录」可直达每一章；页面都已排版，可直接阅读或打印。</p>
+    <p class="count">共 <b>5</b> 门课程 · <b>33</b> 个页面</p>
   </header>
 
   <main class="grid">
 
+    <!-- ===== 计算机组成与操作系统 ===== -->
     <article class="card c1">
-      <span class="kicker">专业核心 · 3 学分</span>
+      <span class="kicker">专业核心 · 3 学分 · 闭卷笔试 50%–60%</span>
       <h2>计算机组成与操作系统</h2>
-      <p>五份作业的题干、满分答案与给分点，外加第 1–5 章知识点复盘合订。口径以课件原文为准。</p>
-      <div class="tags"><span class="tag">作业集</span><span class="tag">1–5 章复盘</span><span class="tag">闭卷笔试</span></div>
+      <p>五份作业的题干、满分答案与给分点，加上第 1–5 章知识点复盘合订。口径以课件原文为准（用 IP 不用 PC、移码为增码等）。</p>
+      <div class="meta">页面 <b>2</b> 个：作业集 · 复盘合订</div>
       <div class="links">
         <a class="btn" href="https://rainyland.github.io/jizu-course/" target="_blank" rel="noopener">作业集 →</a>
         <a class="btn ghost" href="https://rainyland.github.io/jizu-course/review.html" target="_blank" rel="noopener">复盘合订 →</a>
       </div>
+      <details>
+        <summary>章节目录</summary>
+        <ol class="toc">
+          <li><span class="no">作业</span><a href="https://rainyland.github.io/jizu-course/" target="_blank" rel="noopener">五份作业：串行加法器 / 指令与寻址 / 扩展操作码 / 前趋图信号量 / 死锁</a></li>
+          <li><span class="no">复盘</span><a href="https://rainyland.github.io/jizu-course/review.html" target="_blank" rel="noopener">第 1–5 章知识点合订（系统概述 / 处理机 / 进程同步 / 调度 / 存储器）</a></li>
+        </ol>
+      </details>
     </article>
 
+    <!-- ===== 概率论与数理统计 ===== -->
     <article class="card c3">
       <span class="kicker">数学基础</span>
       <h2>概率论与数理统计</h2>
-      <p>八章核心复习提纲，顶部标签切换章节：样本与统计量、抽样分布、参数估计、假设检验等，含实战例题。</p>
-      <div class="tags"><span class="tag">八章提纲</span><span class="tag">例题</span><span class="tag">公式速查</span></div>
+      <p>八章核心复习提纲，合并页顶部标签切换章节，每章另有独立页可单独发给同学。</p>
+      <div class="meta">页面 <b>9</b> 个：合并页 + 8 章分页</div>
       <div class="links">
         <a class="btn" href="https://rainyland.github.io/probability-notes/" target="_blank" rel="noopener">打开复习页 →</a>
+        <a class="btn ghost" href="https://github.com/rainyland/probability-notes" target="_blank" rel="noopener">源码 →</a>
       </div>
+      <details>
+        <summary>章节目录</summary>
+        <ol class="toc">
+          <li><span class="no">01</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%A6%82%E7%8E%87%E8%AE%BA%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">概率论的基本概念</a></li>
+          <li><span class="no">02</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E5%8F%8A%E5%85%B6%E5%88%86%E5%B8%83-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">随机变量及其分布</a></li>
+          <li><span class="no">03</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E4%B8%89%E7%AB%A0-%E9%9A%8F%E6%9C%BA%E5%90%91%E9%87%8F-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">随机向量</a></li>
+          <li><span class="no">04</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E7%9A%84%E6%95%B0%E5%AD%97%E7%89%B9%E5%BE%81-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">随机变量的数字特征</a></li>
+          <li><span class="no">05</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E4%BA%94%E7%AB%A0-%E5%A4%A7%E6%95%B0%E5%AE%9A%E5%BE%8B%E4%B8%8E%E4%B8%AD%E5%BF%83%E6%9E%81%E9%99%90%E5%AE%9A%E7%90%86-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">大数定律与中心极限定理</a></li>
+          <li><span class="no">06</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E5%85%AD%E7%AB%A0-%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">数理统计基本概念</a></li>
+          <li><span class="no">07</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E4%B8%83%E7%AB%A0-%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">参数估计</a></li>
+          <li><span class="no">08</span><a href="https://rainyland.github.io/probability-notes/chapters/%E7%AC%AC%E5%85%AB%E7%AB%A0-%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">假设检验</a></li>
+        </ol>
+      </details>
     </article>
 
+    <!-- ===== 管理统计学 ===== -->
     <article class="card c2">
       <span class="kicker">专业基础</span>
       <h2>管理统计学</h2>
-      <p>核心复习提纲，按章组织、地址栏可直接切章，适合考前按章速刷。</p>
-      <div class="tags"><span class="tag">分章导航</span><span class="tag">考点整理</span></div>
+      <p>七章核心提纲，按章组织、地址栏可直接切章，适合考前按章速刷。</p>
+      <div class="meta">页面 <b>8</b> 个：合并页 + 7 章分页</div>
       <div class="links">
         <a class="btn" href="https://rainyland.github.io/management-statistics-notes/" target="_blank" rel="noopener">打开复习页 →</a>
+        <a class="btn ghost" href="https://github.com/rainyland/management-statistics-notes" target="_blank" rel="noopener">源码 →</a>
       </div>
+      <details>
+        <summary>章节目录</summary>
+        <ol class="toc">
+          <li><span class="no">01</span><a href="https://rainyland.github.io/management-statistics-notes/chapters/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E5%AF%BC%E8%AE%BA-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">导论</a></li>
+          <li><span class="no">02</span><a href="https://rainyland.github.io/management-statistics-notes/chapters/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E6%95%B0%E6%8D%AE%E6%90%9C%E9%9B%86%E4%B8%8E%E6%95%B4%E7%90%86-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">数据搜集与整理</a></li>
+          <li><span class="no">03</span><a href="https://rainyland.github.io/management-statistics-notes/chapters/%E7%AC%AC%E4%B8%89%E7%AB%A0-%E6%A6%82%E6%8B%AC%E6%80%A7%E6%8F%8F%E8%BF%B0-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">概括性描述</a></li>
+          <li><span class="no">04</span><a href="https://rainyland.github.io/management-statistics-notes/chapters/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BB%9F%E8%AE%A1%E6%8E%A8%E6%96%AD%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">统计推断理论基础</a></li>
+          <li><span class="no">05</span><a href="https://rainyland.github.io/management-statistics-notes/chapters/%E7%AC%AC%E4%BA%94%E7%AB%A0-%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">参数估计</a></li>
+          <li><span class="no">06</span><a href="https://rainyland.github.io/management-statistics-notes/chapters/%E7%AC%AC%E5%85%AD%E7%AB%A0-%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">假设检验</a></li>
+          <li><span class="no">07</span><a href="https://rainyland.github.io/management-statistics-notes/chapters/%E7%AC%AC%E4%B8%83%E7%AB%A0-%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90-%E7%9F%A5%E8%AF%86%E7%82%B9.html" target="_blank" rel="noopener">方差分析</a></li>
+        </ol>
+      </details>
     </article>
 
+    <!-- ===== 管理信息系统 ===== -->
     <article class="card c4">
       <span class="kicker">专业基础</span>
       <h2>管理信息系统</h2>
-      <p>考点版整理，含章节导航与模拟卷，适合考前两轮：先过考点，再刷模拟。</p>
-      <div class="tags"><span class="tag">考点版</span><span class="tag">模拟卷</span></div>
+      <p>速记版单页（7 大板块，页内跳转）＋ 模拟卷与复盘；另附八个分章考点页，可按章单独看。</p>
+      <div class="meta">页面 <b>11</b> 个：速记页 + 模拟卷一 + 卷一提解 + 8 个分章页</div>
       <div class="links">
-        <a class="btn" href="https://rainyland.github.io/management-information-systems/" target="_blank" rel="noopener">打开复习页 →</a>
+        <a class="btn" href="https://rainyland.github.io/management-information-systems/" target="_blank" rel="noopener">速记页 →</a>
+        <a class="btn ghost" href="https://rainyland.github.io/management-information-systems/exams/%E6%A8%A1%E6%8B%9F%E5%8D%B7%E4%B8%80.html" target="_blank" rel="noopener">模拟卷一 →</a>
+        <a class="btn ghost" href="https://rainyland.github.io/management-information-systems/exams/%E6%A8%A1%E6%8B%9F%E5%8D%B7%E4%B8%80-%E5%A4%8D%E7%9B%98.html" target="_blank" rel="noopener">卷一提解 →</a>
       </div>
+      <details>
+        <summary>分章考点（8 页）</summary>
+        <ol class="toc">
+          <li><span class="no">01</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%8E%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">计算机与硬件基础</a></li>
+          <li><span class="no">02</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E4%BC%81%E4%B8%9A%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">企业与业务流程</a></li>
+          <li><span class="no">03</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E4%B8%89%E7%AB%A0-%E4%BC%81%E4%B8%9A%E6%88%98%E7%95%A5-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">企业战略</a></li>
+          <li><span class="no">06</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E5%85%AD%E7%AB%A0-%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">数据库与大数据存储</a></li>
+          <li><span class="no">07</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E4%B8%83%E7%AB%A0-%E6%95%B0%E6%8D%AE%E6%8C%96%E6%8E%98-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">数据挖掘</a></li>
+          <li><span class="no">08</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E5%85%AB%E7%AB%A0-%E5%BA%94%E7%94%A8%E5%AE%9E%E4%BE%8B-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">应用实例</a></li>
+          <li><span class="no">10</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E5%8D%81%E7%AB%A0-%E5%86%B3%E7%AD%96%E4%B8%8E%E5%86%B3%E7%AD%96%E6%94%AF%E6%8C%81-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">决策与决策支持</a></li>
+          <li><span class="no">11</span><a href="https://rainyland.github.io/management-information-systems/chapters/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0-%E7%AE%A1%E7%90%86%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%85%B8%E5%9E%8B%E7%B3%BB%E7%BB%9F-%E8%80%83%E7%82%B9.html" target="_blank" rel="noopener">管理信息系统与典型系统</a></li>
+        </ol>
+      </details>
     </article>
 
+    <!-- ===== 数据结构 ===== -->
     <article class="card c5">
       <span class="kicker">专业核心</span>
       <h2>数据结构</h2>
-      <p>第 08 章「图」图文复盘：存储结构、遍历、最小生成树、最短路径与关键路径的对比梳理。</p>
-      <div class="tags"><span class="tag">第 08 章 图</span><span class="tag">图文复盘</span></div>
+      <p>已整理三章图文复盘：栈和队列、树和二叉树、图（含存储结构、遍历、最小生成树与最短路径）。</p>
+      <div class="meta">页面 <b>3</b> 个：第 8 章 图（首页）· 第 3 章 · 第 7 章</div>
       <div class="links">
         <a class="btn" href="https://rainyland.github.io/study-notes/" target="_blank" rel="noopener">打开复习页 →</a>
+        <a class="btn ghost" href="https://github.com/rainyland/study-notes" target="_blank" rel="noopener">源码 →</a>
       </div>
+      <details>
+        <summary>章节目录</summary>
+        <ol class="toc">
+          <li><span class="no">03</span><a href="https://rainyland.github.io/study-notes/chapter03.html" target="_blank" rel="noopener">栈和队列</a></li>
+          <li><span class="no">07</span><a href="https://rainyland.github.io/study-notes/chapter07.html" target="_blank" rel="noopener">树和二叉树</a></li>
+          <li><span class="no">08</span><a href="https://rainyland.github.io/study-notes/" target="_blank" rel="noopener">图（存储结构 / 遍历 / 最小生成树 / 最短路径）</a></li>
+        </ol>
+      </details>
     </article>
 
   </main>
 
   <footer>
-    <span>Rainy · 课程学习资料归档</span>
+    <span>Rainy · 课程学习资料归档 · 2026 秋</span>
     <span><a href="https://rainyland.github.io/" target="_blank" rel="noopener">← 回到个人网站</a> &nbsp;·&nbsp; <a href="https://github.com/rainyland" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
 
