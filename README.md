@@ -1,15 +1,23 @@
 # 课程学习 · 资料索引
 
-本科课程复习资料总入口。每门课对应一个独立站点，点进去即可阅读或打印。
+本科课程复习资料总入口：https://rainyland.github.io/courses/
 
-| 课程 | 内容 | 页面 |
-| --- | --- | --- |
-| 计算机组成与操作系统 | 五份作业题目与答案、第 1–5 章复盘合订 | [作业集](https://rainyland.github.io/jizu-course/) · [复盘合订](https://rainyland.github.io/jizu-course/review.html) |
-| 概率论与数理统计 | 八章核心复习提纲、例题 | [probability-notes](https://rainyland.github.io/probability-notes/) |
-| 管理统计学 | 分章复习提纲 | [management-statistics-notes](https://rainyland.github.io/management-statistics-notes/) |
-| 管理信息系统 | 考点版 + 模拟卷 | [management-information-systems](https://rainyland.github.io/management-information-systems/) |
-| 数据结构 | 第 08 章「图」图文复盘 | [study-notes](https://rainyland.github.io/study-notes/) |
+每门课一个独立站点，本仓库只放索引页（单文件 HTML，无外部依赖）。
 
-本站：https://rainyland.github.io/courses/
+## 各科资料清单
 
-各课程源码在各自仓库中，本仓库只放索引页（单文件 HTML，无外部依赖）。
+| 课程 | 仓库 | 页面数 | 内容 |
+| --- | --- | --- | --- |
+| 计算机组成与操作系统 | [jizu-course](https://github.com/rainyland/jizu-course) | 2 | 五份作业题目+答案与给分点；第 1–5 章复盘合订 |
+| 概率论与数理统计 | [probability-notes](https://github.com/rainyland/probability-notes) | 9 | 合并页 + 第 1–8 章分页 |
+| 管理统计学 | [management-statistics-notes](https://github.com/rainyland/management-statistics-notes) | 8 | 合并页 + 第 1–7 章分页 |
+| 管理信息系统 | [management-information-systems](https://github.com/rainyland/management-information-systems) | 11 | 速记页 + 模拟卷一 + 卷一提解 + 8 个分章考点页 |
+| 数据结构 | [study-notes](https://github.com/rainyland/study-notes) | 3 | 第 3 章 栈和队列、第 7 章 树和二叉树、第 8 章 图 |
+
+合计 33 个页面。
+
+## 说明
+
+- 页面均为单文件 HTML，可离线保存后直接打开，也可打印成纸质复习资料。
+- 计组口径以老师课件原文为准：用 IP 不用 PC；移码 = 补码最高位加 1（增码）；反码循环进位、补码进位舍去。
+- 管理信息系统分章页对应课件第一、二、三、六、七、八、十、十一章（课件未覆盖第四、五、九章）。
